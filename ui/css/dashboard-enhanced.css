@@ -1,0 +1,266 @@
+/* Enhanced Dashboard Styles - Making Data Visualization Fabulous! 📊✨ */
+
+/* Loading States ⏳ */
+.loading-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg-tertiary);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.loading-text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* No Data State 📭 */
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.no-data-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-data-text {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* Error State ⚠️ */
+.error-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--error-color);
+}
+
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  font-size: 1.1rem;
+  color: var(--error-color);
+}
+
+/* Enhanced Table Cells 🎯 */
+.time-cell {
+  position: relative;
+}
+
+.time-value {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.time-indicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--success-color);
+  border-radius: 50%;
+  margin-left: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.model-cell {
+  font-weight: 500;
+}
+
+.model-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  border: 1px solid var(--card-border);
+}
+
+.method-cell {
+  font-weight: 500;
+}
+
+.method-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.method-badge.get {
+  background: var(--success-color);
+  color: white;
+}
+
+.method-badge.post {
+  background: var(--primary-color);
+  color: white;
+}
+
+.method-badge.put {
+  background: var(--warning-color);
+  color: white;
+}
+
+.method-badge.delete {
+  background: var(--error-color);
+  color: white;
+}
+
+.status-cell {
+  font-weight: 600;
+}
+
+.status-icon {
+  margin-right: 4px;
+}
+
+.duration-cell {
+  position: relative;
+  font-weight: 500;
+}
+
+.duration-value {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.duration-bar {
+  display: block;
+  height: 3px;
+  background: var(--success-color);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.duration-cell.slow-request .duration-bar {
+  background: var(--warning-color);
+}
+
+.user-agent-cell {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* New Requests Indicator 🔄 */
+.new-requests-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Enhanced Animations 🎬 */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design 📱 */
+@media (max-width: 768px) {
+  .time-cell,
+  .model-cell,
+  .method-cell,
+  .status-cell,
+  .duration-cell,
+  .user-agent-cell {
+    font-size: 0.8rem;
+  }
+  
+  .model-badge,
+  .method-badge {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+  
+  .duration-bar {
+    height: 2px;
+  }
+}
+
+/* Dark Mode Enhancements 🌙 */
+[data-theme="dark"] .model-badge {
+  background: rgba(77, 171, 247, 0.1);
+  border-color: rgba(77, 171, 247, 0.3);
+}
+
+[data-theme="dark"] .duration-bar {
+  opacity: 0.8;
+}
+
+/* Performance Optimizations 🚀 */
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner,
+  .time-indicator,
+  .pulse-dot {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

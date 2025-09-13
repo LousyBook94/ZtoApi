@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Call Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared/variables.css">
+    <link rel="stylesheet" href="/css/shared/animations.css">
+    <link rel="stylesheet" href="/css/shared/components.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard-enhanced.css">
+</head>
+<body>
+    <!-- Theme Toggle Component -->
+    <div class="theme-toggle">
+        <label class="theme-toggle-label">
+            <input type="checkbox" id="theme-toggle" class="theme-toggle-input">
+            <div class="theme-toggle-slider">
+                <div class="theme-toggle-icons">
+                    <span class="theme-toggle-icon sun-icon">☀️</span>
+                    <span class="theme-toggle-icon moon-icon">🌙</span>
+                </div>
+            </div>
+        </label>
+    </div>
+
+    <div class="container">
+        <h1>API Call Dashboard</h1>
+        
+        <div class="stats-container">
+            <div class="stat-card card-hover">
+                <div class="stat-value" id="total-requests">0</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+            <div class="stat-card card-hover">
+                <div class="stat-value" id="successful-requests">0</div>
+                <div class="stat-label">Successful Requests</div>
+            </div>
+            <div class="stat-card card-hover">
+                <div class="stat-value" id="failed-requests">0</div>
+                <div class="stat-label">Failed Requests</div>
+            </div>
+            <div class="stat-card card-hover">
+                <div class="stat-value" id="avg-response-time">0s</div>
+                <div class="stat-label">Average Response Time</div>
+            </div>
+        </div>
+        
+        <div class="requests-container">
+            <h2>Live Requests</h2>
+            <table class="requests-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Model</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Duration</th>
+                        <th>User Agent</th>
+                    </tr>
+                </thead>
+                <tbody id="requests-tbody">
+                    <!-- Request records will be dynamically added via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="refresh-info">
+            <span class="refresh-text">Auto-refresh: 1s</span>
+            <span class="refresh-status">●</span>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Script -->
+    <script src="/js/theme-toggle.js"></script>
+    
+    <!-- Dashboard Script -->
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

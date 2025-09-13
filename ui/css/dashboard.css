@@ -1,0 +1,440 @@
+/* Import shared styles and variables */
+@import url('/css/shared/variables.css');
+@import url('/css/shared/animations.css');
+@import url('/css/shared/components.css');
+
+/* Dashboard Page Specific Styles - Making Data Look Fabulous! 📊✨ */
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background Pattern 🎨 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(77, 171, 247, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 90% 30%, rgba(77, 171, 247, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 70%, rgba(77, 171, 247, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  animation: float 15s ease-in-out infinite;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+  padding: 40px;
+  margin-top: 40px;
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: visible;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Header Styling 📋 */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light), var(--primary-color));
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+h1 {
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  position: relative;
+  animation: fadeIn 1s ease-out;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  border-radius: 2px;
+}
+
+/* Enhanced Stats Container 📈 */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+/* Enhanced Stat Cards 🎴 */
+.stat-card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(77, 171, 247, 0.2);
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  position: relative;
+  display: inline-block;
+  animation: countUp 1s ease-out;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Animated Icons for Stats 🎯 */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  opacity: 0.1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.stat-card:nth-child(1)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007bff'%3E%3Cpath d='M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(2)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2328a745'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(3)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23dc3545'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(4)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2317a2b8'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+}
+
+/* Enhanced Requests Container 📋 */
+.requests-container {
+  margin-top: 40px;
+  animation: fadeIn 1s ease-out 0.4s both;
+}
+
+.requests-container h2 {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  position: relative;
+  display: inline-block;
+}
+
+.requests-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--primary-color);
+  border-radius: 1px;
+}
+
+/* Enhanced Table Styling 📊 */
+.requests-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  border: 1px solid var(--card-border);
+}
+
+.requests-table th,
+.requests-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--table-border);
+  position: relative;
+}
+
+.requests-table th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.requests-table tbody tr {
+  transition: all 0.2s ease;
+  animation: slideIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.requests-table tbody tr:hover {
+  background: var(--bg-tertiary);
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.requests-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Indicators 🚦 */
+.status-success {
+  color: var(--success-color);
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  padding-left: 20px;
+}
+
+.status-success::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--success-color);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-error {
+  color: var(--error-color);
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  padding-left: 20px;
+}
+
+.status-error::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--error-color);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Enhanced Refresh Info 🔄 */
+.refresh-info {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 8px 12px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px var(--card-shadow);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.refresh-text {
+  font-weight: 500;
+}
+
+.refresh-status {
+  color: var(--success-color);
+  font-size: 0.6rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.refresh-info::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--primary-color);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Loading State ⏳ */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg-tertiary);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Design 📱 */
+@media (max-width: 768px) {
+  .container {
+    padding: 24px 16px;
+    margin-top: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .requests-table th,
+  .requests-table td {
+    padding: 12px 8px;
+    font-size: 0.8rem;
+  }
+
+  .requests-container {
+    overflow-x: auto;
+  }
+
+  .requests-table {
+    min-width: 600px;
+  }
+
+  .refresh-info {
+    top: 10px;
+    right: 10px;
+    padding: 6px 8px;
+    font-size: 0.7rem;
+  }
+
+  .refresh-info::before {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+}
+
+/* Dark Mode Specific Enhancements 🌙 */
+[data-theme="dark"] .container {
+  backdrop-filter: blur(10px);
+  background: rgba(45, 45, 45, 0.8);
+}
+
+[data-theme="dark"] .stat-card {
+  background: rgba(45, 45, 45, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .requests-table {
+  background: rgba(45, 45, 45, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* Staggered Animation for Table Rows 🎭 */
+.requests-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.requests-table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.requests-table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.requests-table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+.requests-table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+.requests-table tbody tr:nth-child(6) { animation-delay: 0.6s; }
+.requests-table tbody tr:nth-child(7) { animation-delay: 0.7s; }
+.requests-table tbody tr:nth-child(8) { animation-delay: 0.8s; }
+.requests-table tbody tr:nth-child(9) { animation-delay: 0.9s; }
+.requests-table tbody tr:nth-child(10) { animation-delay: 1.0s; }
+
+/* Accessibility Enhancements ♿ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

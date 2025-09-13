@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZtoApi - OpenAI Compatible API Proxy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared/variables.css">
+    <link rel="stylesheet" href="/css/shared/animations.css">
+    <link rel="stylesheet" href="/css/shared/components.css">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+    <!-- Theme Toggle Component -->
+    <div class="theme-toggle">
+        <label class="theme-toggle-label">
+            <input type="checkbox" id="theme-toggle" class="theme-toggle-input">
+            <div class="theme-toggle-slider">
+                <div class="theme-toggle-icons">
+                    <span class="theme-toggle-icon sun-icon">☀️</span>
+                    <span class="theme-toggle-icon moon-icon">🌙</span>
+                </div>
+            </div>
+        </label>
+    </div>
+
+    <div class="container">
+        <h1>ZtoApi</h1>
+        <div class="subtitle">OpenAI Compatible API Proxy for Z.ai GLM-4.5</div>
+        <p>A high-performance, easy-to-deploy API proxy service that allows you to access Z.ai's GLM-4.5 model using OpenAI-compatible format.</p>
+        
+        <div class="links">
+            <div class="link-card card-hover">
+                <h3>📖 API Documentation</h3>
+                <p>View the complete API documentation to learn how to use this service.</p>
+                <a href="/docs" class="btn btn-primary">View Documentation</a>
+            </div>
+            
+            <div class="link-card card-hover">
+                <h3>📊 API Call Dashboard</h3>
+                <p>Monitor API calls in real-time and view request statistics and performance metrics.</p>
+                <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+            </div>
+            
+            <div class="link-card card-hover">
+                <h3>🤖 Model List</h3>
+                <p>View the list of available AI models and their detailed information.</p>
+                <a href="/v1/models" class="btn btn-primary">View Models</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Script -->
+    <script src="/js/theme-toggle.js"></script>
+</body>
+</html>

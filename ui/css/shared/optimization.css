@@ -1,0 +1,139 @@
+/* Performance Optimizations - Making Our UI Super Fast! 🚀 */
+
+/* Preload critical fonts */
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+  src: local('Inter'), url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+}
+
+/* Optimize images and animations */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Reduce paint complexity */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimize scrolling */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent layout shifts */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1000px;
+}
+
+/* Optimize animations for performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Improve text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optimize button clicks */
+.btn, .link-card a {
+  touch-action: manipulation;
+}
+
+/* Prevent flickering on theme change */
+.theme-transition * {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* Optimize table rendering */
+table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Improve mobile performance */
+@media (hover: none) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: 0 2px 10px var(--card-shadow);
+  }
+  
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Lazy load non-critical animations */
+.lazy-animation {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lazy-animation.visible {
+  opacity: 1;
+}
+
+/* Optimize for dark mode transitions */
+@media (prefers-color-scheme: dark) {
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Improve accessibility focus */
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Optimize for high DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .theme-toggle-icons {
+    transform: scale(0.9);
+  }
+}
+
+/* Prevent text selection on interactive elements */
+.btn, .theme-toggle-label, .link-card {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Optimize for print */
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .container {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

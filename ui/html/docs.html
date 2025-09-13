@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZtoApi Documentation - OpenAI-compatible API for Z.ai's GLM-4.5 model">
+    <title>ZtoApi Documentation</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/shared/variables.css">
+    <link rel="stylesheet" href="/css/shared/animations.css">
+    <link rel="stylesheet" href="/css/shared/components.css">
+    <link rel="stylesheet" href="/css/docs.modern.css">
+    <!-- Prism.js theme for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+    
+    <script>
+        // Set theme from localStorage or system preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    </script>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <label class="theme-toggle-label">
+            <input type="checkbox" id="theme-toggle" class="theme-toggle-input">
+            <div class="theme-toggle-slider">
+                <div class="theme-toggle-icons">
+                    <span class="theme-toggle-icon sun-icon">☀️</span>
+                    <span class="theme-toggle-icon moon-icon">🌙</span>
+                </div>
+            </div>
+        </label>
+    </div>
+    
+    <!-- Back to Home -->
+    <div class="back-to-home">
+        <a href="/" class="btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back to Home
+        </a>
+    </div>
+
+    <div class="container">
+        <a href="#main-content" class="skip-to-content">Skip to content</a>
+        
+        <div class="content-wrapper">
+            <div class="sidebar">
+                <header class="header">
+                    <div class="header-content">
+                        <h1>ZtoApi Documentation</h1>
+                        <p class="subtitle">OpenAI-compatible API for Z.ai's GLM-4.5 model</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="floating-icon">🤖</div>
+                        <div class="floating-icon">📚</div>
+                        <div class="floating-icon">⚡</div>
+                    </div>
+                </header>
+
+                <div class="toc">
+                    <h2>Table of Contents</h2>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#authentication">Authentication</a></li>
+                        <li><a href="#api-endpoints">API Endpoints</a></li>
+                        <li><a href="#error-handling">Error Handling</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <main id="main-content" class="main-content">
+
+        <section id="overview" class="section">
+            <h2>Overview</h2>
+            <p>ZtoApi is a lightweight proxy server that provides an OpenAI-compatible API for interacting with Z.ai's GLM-4.5 model. This allows you to use existing OpenAI client libraries with minimal changes to your code.</p>
+            
+            <div class="note info">
+                <strong>Info:</strong> This API is compatible with the OpenAI API format, so you can use it with existing OpenAI client libraries by simply changing the base URL to point to this server.
+            </div>
+        </section>
+
+        <section id="authentication" class="section">
+            <h2>Authentication</h2>
+            <p>Authenticate your API requests by including your API key in the <code>Authorization</code> header or as a query parameter.</p>
+            
+            <h4>Header Example</h4>
+            <div class="code-block-container">
+                <button class="copy-button" onclick="copyToClipboard('Authorization: Bearer your-api-key')">Copy</button>
+                <pre><code>Authorization: Bearer your-api-key</code></pre>
+            </div>
+            
+            <h4>Query Parameter Example</h4>
+            <div class="code-block-container">
+                <button class="copy-button" onclick="copyToClipboard('https://your-server.com/v1/endpoint?api_key=your-api-key')">Copy</button>
+                <pre><code>https://your-server.com/v1/endpoint?api_key=your-api-key</code></pre>
+            </div>
+            
+            <div class="note warning">
+                <strong>Warning:</strong> For security reasons, it's recommended to use the header method in production environments.
+            </div>
+        </section>
+
+        <section id="api-endpoints" class="section">
+            <h2>API Endpoints</h2>
+            
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <div class="method get">GET</div>
+                    <div class="path">/v1/models</div>
+                </div>
+                <p>Lists the currently available models, and provides basic information about each one such as the owner and availability.</p>
+                
+                <h4>Example Request</h4>
+                <div class="code-block-container">
+                    <button class="copy-button" data-copy-text="curl -X GET \
+  -H 'Authorization: Bearer your-api-key' \
+  http://localhost:9090/v1/models">Copy</button>
+                    <pre><code>curl -X GET \
+  -H 'Authorization: Bearer your-api-key' \
+  http://localhost:9090/v1/models</code></pre>
+                </div>
+                
+                <h4>Example Response</h4>
+                <div class="code-block-container">
+                    <button class="copy-button" data-copy-text='{
+  "object": "list",
+  "data": [
+    {
+      "id": "glm-4.5",
+      "object": "model",
+      "created": 1677610602,
+      "owned_by": "z-ai",
+      "permission": [
+        {
+          "id": "modelperm-123",
+          "object": "model_permission",
+          "created": 1677610602,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ],
+      "root": "glm-4.5",
+      "parent": null
+    }
+  ]
+}'>Copy</button>
+                    <pre><code class="language-json">{
+  "object": "list",
+  "data": [
+    {
+      "id": "glm-4.5",
+      "object": "model",
+      "created": 1677610602,
+      "owned_by": "z-ai",
+      "permission": [
+        {
+          "id": "modelperm-123",
+          "object": "model_permission",
+          "created": 1677610602,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ],
+      "root": "glm-4.5",
+      "parent": null
+    }
+  ]
+}</code></pre>
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <div class="endpoint-header">
+                    <div class="method post">POST</div>
+                    <div class="path">/v1/chat/completions</div>
+                </div>
+                <p>Creates a completion for the chat message.</p>
+                
+                <h4>Request Body</h4>
+                <table class="params-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>model</code></td>
+                            <td>string</td>
+                            <td>Yes</td>
+                            <td>ID of the model to use. Currently only <code>glm-4.5</code> is supported.</td>
+                        </tr>
+                        <tr>
+                            <td><code>messages</code></td>
+                            <td>array</td>
+                            <td>Yes</td>
+                            <td>An array of message objects, where each object has a <code>role</code> (either "system", "user", or "assistant") and <code>content</code> (the content of the message).</td>
+                        </tr>
+                        <tr>
+                            <td><code>temperature</code></td>
+                            <td>number</td>
+                            <td>No</td>
+                            <td>What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.</td>
+                        </tr>
+                        <tr>
+                            <td><code>max_tokens</code></td>
+                            <td>integer</td>
+                            <td>No</td>
+                            <td>The maximum number of tokens to generate in the chat completion.</td>
+                        </tr>
+                        <tr>
+                            <td><code>stream</code></td>
+                            <td>boolean</td>
+                            <td>No</td>
+                            <td>If set, partial message deltas will be sent as data-only server-sent events as they become available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h4>Example Request</h4>
+                <div class="code-block-container">
+                    <button class="copy-button" data-copy-text="curl -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer your-api-key' \
+  -d '{\"model\": \"glm-4.5\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}]}' \
+  http://localhost:9090/v1/chat/completions">Copy</button>
+                    <pre><code>curl -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer your-api-key' \
+  -d '{"model": "glm-4.5", "messages": [{"role": "user", "content": "Hello!"}]}' \
+  http://localhost:9090/v1/chat/completions</code></pre>
+                </div>
+                
+                <h4>Example Response</h4>
+                <div class="code-block-container">
+                    <button class="copy-button" data-copy-text='{
+  "id": "chatcmpl-123",
+  "object": "chat.completion",
+  "created": 1677652288,
+  "model": "glm-4.5",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "Hello there, how may I assist you today?"
+    },
+    "finish_reason": "stop"
+  }],
+  "usage": {
+    "prompt_tokens": 9,
+    "completion_tokens": 12,
+    "total_tokens": 21
+  }
+}'>Copy</button>
+                    <pre><code class="language-json">{
+  "id": "chatcmpl-123",
+  "object": "chat.completion",
+  "created": 1677652288,
+  "model": "glm-4.5",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "Hello there, how may I assist you today?"
+    },
+    "finish_reason": "stop"
+  }],
+  "usage": {
+    "prompt_tokens": 9,
+    "completion_tokens": 12,
+    "total_tokens": 21
+  }
+}</code></pre>
+                </div>
+                
+                <h4>Streaming Example</h4>
+                <p>For streaming responses, set <code>stream: true</code> in the request and read the response as a stream of server-sent events.</p>
+                <div class="code-block-container">
+                    <button class="copy-button" data-copy-text="curl -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer your-api-key' \
+  -d '{\"model\": \"glm-4.5\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}], \"stream\": true}' \
+  http://localhost:9090/v1/chat/completions">Copy</button>
+                    <pre><code>curl -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer your-api-key' \
+  -d '{"model": "glm-4.5", "messages": [{"role": "user", "content": "Hello!"}], "stream": true}' \
+  http://localhost:9090/v1/chat/completions</code></pre>
+                </div>
+                
+                <div class="note info">
+                    <strong>Info:</strong> When streaming, the response will be a stream of server-sent events (SSE) where each event is a JSON object with a <code>data</code> field containing a JSON string. The stream ends with a <code>data: [DONE]</code> message.
+                </div>
+            </div>
+        </section>
+
+        <section id="error-handling" class="section">
+            <h2>Error Handling</h2>
+            <p>Errors are returned as JSON objects with the following structure:</p>
+            
+            <div class="code-block-container">
+                <pre><code class="language-json">{
+  "error": {
+    "message": "Error message",
+    "type": "invalid_request_error",
+    "param": "parameter_name",
+    "code": "missing_parameter"
+  }
+}</code></pre>
+            </div>
+            
+            <h4>Error Types</h4>
+            <table class="params-table">
+                <thead>
+                    <tr>
+                        <th>HTTP Status</th>
+                        <th>Error Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>400</td>
+                        <td>invalid_request_error</td>
+                        <td>Invalid request parameters or malformed request</td>
+                    </tr>
+                    <tr>
+                        <td>401</td>
+                        <td>authentication_error</td>
+                        <td>Invalid or missing API key</td>
+                    </tr>
+                    <tr>
+                        <td>403</td>
+                        <td>permission_denied</td>
+                        <td>Insufficient permissions for the requested resource</td>
+                    </tr>
+                    <tr>
+                        <td>404</td>
+                        <td>not_found</td>
+                        <td>Requested resource not found</td>
+                    </tr>
+                    <tr>
+                        <td>429</td>
+                        <td>rate_limit_exceeded</td>
+                        <td>Rate limit exceeded</td>
+                    </tr>
+                    <tr>
+                        <td>500</td>
+                        <td>server_error</td>
+                        <td>Internal server error</td>
+                    </tr>
+                    <tr>
+                        <td>502</td>
+                        <td>bad_gateway</td>
+                        <td>Upstream service error</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="note success">
+                <strong>Success:</strong> In debug mode, the server will output detailed log information, which can be enabled by setting the environment variable <code>DEBUG_MODE=true</code>.
+            </div>
+        </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/docs-toc.js"></script>
+    <!-- Prism.js core and languages -->
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    
+    <script>
+        // Initialize copy button functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add event listeners to all copy buttons
+            const copyButtons = document.querySelectorAll('.copy-button');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const text = button.getAttribute('data-copy-text');
+                    if (text) {
+                        copyToClipboard(text);
+                    }
+                });
+            });
+            
+            // Initialize theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                // Set initial state based on current theme
+                themeToggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+                
+                // Add event listener for theme toggle
+                themeToggle.addEventListener('change', (e) => {
+                    const theme = e.target.checked ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-theme', theme);
+                    localStorage.setItem('theme', theme);
+                });
+            }
+            
+            // Enhance syntax highlighting: detect curl vs JSON and apply Prism
+            document.querySelectorAll('pre code').forEach((block) => {
+                const text = block.textContent.trim();
+                // Heuristics
+                const isCurl = /^curl\s+-X|^curl\s+--/i.test(text);
+                const looksJson = /^[\[{]/.test(text);
+                if (isCurl) {
+                    block.classList.remove('language-json');
+                    block.classList.add('language-bash');
+                } else if (looksJson) {
+                    block.classList.add('language-json');
+                }
+                if (window.Prism && Prism.highlightElement) {
+                    Prism.highlightElement(block);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

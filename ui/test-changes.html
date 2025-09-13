@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Changes - Card Hover & Inter Font</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared/variables.css">
+    <link rel="stylesheet" href="/css/shared/animations.css">
+    <link rel="stylesheet" href="/css/shared/components.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/docs.css">
+    <style>
+        body {
+            padding: 40px;
+            font-family: 'Inter', sans-serif;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 60px;
+        }
+        .test-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        .card-test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .font-test {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--card-border);
+        }
+        .font-test h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .font-test p {
+            margin-bottom: 10px;
+        }
+        .font-sample {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        .font-weight-400 { font-weight: 400; }
+        .font-weight-500 { font-weight: 500; }
+        .font-weight-600 { font-weight: 600; }
+        .font-weight-700 { font-weight: 700; }
+        .test-instructions {
+            background: rgba(77, 171, 247, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">Test Changes: Card Hover & Inter Font</h1>
+        
+        <div class="test-section">
+            <h2>Card Hover Test</h2>
+            <div class="test-instructions">
+                <strong>Instructions:</strong> Hover over the cards below. They should lift up and show a glow effect, but should NOT disappear.
+            </div>
+            <div class="card-test-grid">
+                <div class="link-card card-hover">
+                    <h3>📖 Link Card Test</h3>
+                    <p>This is a link-card to verify that the hover animation works correctly and the card doesn't disappear.</p>
+                    <a href="#" class="btn btn-primary">Test Button</a>
+                </div>
+                
+                <div class="stat-card card-hover">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Stat Card Test</div>
+                </div>
+                
+                <div class="card card-hover">
+                    <h3>🎴 Generic Card Test</h3>
+                    <p>This is a generic card to verify that the fix works reliably and cards remain visible during hover.</p>
+                    <button class="btn btn-primary">Test Button</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Inter Font Test</h2>
+            <div class="test-instructions">
+                <strong>Instructions:</strong> Verify that all text below uses the Inter font family. The text should look clean and modern.
+            </div>
+            
+            <div class="font-test">
+                <h3>Font Weight Samples</h3>
+                <p class="font-sample font-weight-400">Inter Font - Regular (400): The quick brown fox jumps over the lazy dog.</p>
+                <p class="font-sample font-weight-500">Inter Font - Medium (500): The quick brown fox jumps over the lazy dog.</p>
+                <p class="font-sample font-weight-600">Inter Font - Semibold (600): The quick brown fox jumps over the lazy dog.</p>
+                <p class="font-sample font-weight-700">Inter Font - Bold (700): The quick brown fox jumps over the lazy dog.</p>
+            </div>
+            
+            <div class="font-test">
+                <h3>UI Element Font Test</h3>
+                <p>This paragraph should be using Inter font. The quick brown fox jumps over the lazy dog.</p>
+                <button class="btn btn-primary">Button Text (Inter Font)</button>
+                <div style="margin-top: 15px;">
+                    <span class="badge badge-success">Success Badge</span>
+                    <span class="badge badge-error">Error Badge</span>
+                    <span class="badge badge-warning">Warning Badge</span>
+                    <span class="badge badge-info">Info Badge</span>
+                </div>
+            </div>
+            
+            <div class="font-test">
+                <h3>Heading Font Test</h3>
+                <h1>H1 Heading - Inter Font</h1>
+                <h2>H2 Heading - Inter Font</h2>
+                <h3>H3 Heading - Inter Font</h3>
+                <h4>H4 Heading - Inter Font</h4>
+                <p>Regular paragraph text should also use Inter font.</p>
+            </div>
+            
+            <div class="font-test">
+                <h3>Form Elements Font Test</h3>
+                <label for="test-input">Label Text (Inter Font):</label>
+                <input type="text" id="test-input" placeholder="Input placeholder (Inter Font)" style="display: block; margin: 10px 0; padding: 8px; width: 100%; max-width: 300px; border: 1px solid var(--card-border); border-radius: 4px;">
+                <select style="padding: 8px; border: 1px solid var(--card-border); border-radius: 4px;">
+                    <option>Select Option (Inter Font)</option>
+                    <option>Option 2</option>
+                </select>
+            </div>
+            
+            <div class="font-test">
+                <h3>Code Elements (Should remain monospace)</h3>
+                <p>Inline code: <code>console.log('Hello World');</code> should use monospace font.</p>
+                <div class="example">
+// Code blocks should use monospace font
+function testFunction() {
+    return "This should be monospace";
+}
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Theme Toggle Test</h2>
+            <div class="test-instructions">
+                <strong>Instructions:</strong> Test the theme toggle to ensure Inter font works in both light and dark modes.
+            </div>
+            <div class="theme-toggle">
+                <label class="theme-toggle-label">
+                    <input type="checkbox" id="theme-toggle" class="theme-toggle-input">
+                    <div class="theme-toggle-slider">
+                        <div class="theme-toggle-icons">
+                            <span class="theme-toggle-icon sun-icon">☀️</span>
+                            <span class="theme-toggle-icon moon-icon">🌙</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Script -->
+    <script src="/js/theme-toggle.js"></script>
+</body>
+</html>
