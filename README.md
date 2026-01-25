@@ -87,7 +87,7 @@ To use the full multimodal features, you need to obtain a formal Z.ai API Token:
 1. **Clone or download the project**
    ```bash
    # If you have git
-   git clone https://github.com/LousyBook94/ZtoApi.git
+   git clone https://github.com/notlousybook/ZtoApi.git
    cd ZtoApi
    
    # Or download and extract the files
@@ -556,8 +556,8 @@ export DEBUG_MODE=false                           # Avoid sensitive information 
 | Support Channel | Description | Link |
 |-----------------|-------------|------|
 | 📚 Official Documentation | FastAPI Documentation | [fastapi.tiangolo.com](https://fastapi.tiangolo.com) |
-| 🐛 Problem Reporting | GitHub Issues | [LousyBook94/ZtoApi Issues](https://github.com/LousyBook94/ZtoApi/issues) |
-| 💬 Discussion Exchange | GitHub Discussions | [LousyBook94/ZtoApi Discussions](https://github.com/LousyBook94/ZtoApi/discussions) |
+| 🐛 Problem Reporting | GitHub Issues | [LousyBook94/ZtoApi Issues](https://github.com/notlousybook/ZtoApi/issues) |
+| 💬 Discussion Exchange | GitHub Discussions | [LousyBook94/ZtoApi Discussions](https://github.com/notlousybook/ZtoApi/discussions) |
 
 ### 📄 License
 
